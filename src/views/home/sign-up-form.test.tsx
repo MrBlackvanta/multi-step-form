@@ -24,6 +24,7 @@ async function openStep(count: number) {
   }
 
   for (let step = 1; step < count; step++) {
+    if (step === 2) await user.click(screen.getByLabelText(/^Arcade/));
     await user.click(screen.getByRole("button", { name: "Next Step" }));
   }
 

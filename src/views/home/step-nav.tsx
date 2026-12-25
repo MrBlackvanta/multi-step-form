@@ -5,7 +5,7 @@ type StepNavProps = {
 
 export default function StepNav({ isFirstStep, isLastStep }: StepNavProps) {
   return (
-    <div className="sticky bottom-0 mt-auto flex items-start bg-white p-4 text-body-m/4 font-medium sm:static sm:p-0 sm:text-body-l/4.5">
+    <div className="sticky bottom-0 mt-auto flex items-center bg-white p-4 text-body-m/4 font-medium sm:static sm:p-0 sm:text-body-l/4.5">
       {!isFirstStep && (
         <button
           type="button"

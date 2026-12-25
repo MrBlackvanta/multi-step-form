@@ -53,7 +53,7 @@ export default function PersonalInfo({
         setRejected(readPersonalDetails(new FormData(event.currentTarget)));
       }}
     >
-      <div className="mt-5.5 grid gap-4 sm:mt-8.75 sm:gap-6">
+      <div className="grid gap-4 sm:gap-6">
         <TextField
           name="name"
           label="Name"

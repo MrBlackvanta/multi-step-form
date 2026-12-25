@@ -30,8 +30,10 @@ export default function StepForm({
         >
           {title}
         </h1>
-        <p className="mt-2.25 text-cool-gray sm:mt-2.75">{intro}</p>
-        {children}
+        <p className="mt-2.25 text-cool-gray sm:mt-2.75 sm:text-body-l/5">
+          {intro}
+        </p>
+        <div className="mt-5.5 sm:mt-10">{children}</div>
       </div>
       <StepNav
         isFirstStep={step === 0}
