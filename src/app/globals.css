@@ -58,9 +58,13 @@
   --font-sans: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
 }
 
+@utility v-card {
+  @apply bg-white shadow-card forced-colors:border;
+}
+
 @layer base {
   html {
-    @apply overflow-y-scroll;
+    @apply scroll-pb-22 overflow-y-scroll sm:scroll-pb-0;
   }
 
   body {

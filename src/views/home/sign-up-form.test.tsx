@@ -1,0 +1,117 @@
+import { pushStep } from "@/lib";
+import { act, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import SignUpForm from "./sign-up-form";
+
+const heading = (name: string) =>
+  screen.findByRole("heading", { level: 1, name });
+
+const currentStep = () =>
+  within(screen.getByRole("list", { name: "Progress" }))
+    .getAllByRole("listitem")
+    .filter((item) => item.getAttribute("aria-current") === "step")
+    .map((item) => item.textContent);
+
+async function openStep(count: number) {
+  const user = userEvent.setup();
+  render(<SignUpForm />);
+
+  for (let step = 1; step < count; step++) {
+    await user.click(screen.getByRole("button", { name: "Next Step" }));
+  }
+
+  return user;
+}
+
+beforeEach(() => window.history.replaceState(null, ""));
+
+describe("SignUpForm", () => {
+  it("opens on the first step with nothing to go back to", async () => {
+    await openStep(1);
+
+    expect(await heading("Personal info")).toBeInTheDocument();
+    expect(currentStep()).toEqual(["1Step 1Your info"]);
+    expect(
+      screen.queryByRole("button", { name: "Go Back" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("leaves focus alone when the page first opens", async () => {
+    await openStep(1);
+
+    expect(document.body).toHaveFocus();
+  });
+
+  it.each([
+    [2, "Select your plan", "2Step 2Select plan"],
+    [3, "Pick add-ons", "3Step 3Add-ons"],
+    [4, "Finishing up", "4Step 4Summary"],
+  ])("moves to step %i and focuses its heading", async (step, title, mark) => {
+    await openStep(step);
+
+    expect(await heading(title)).toHaveFocus();
+    expect(currentStep()).toEqual([mark]);
+    expect(screen.getByRole("form", { name: title })).toBeInTheDocument();
+  });
+
+  it("asks for confirmation on the last step only", async () => {
+    const user = await openStep(3);
+
+    expect(
+      screen.queryByRole("button", { name: "Confirm" }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Next Step" }));
+
+    expect(screen.getByRole("button", { name: "Confirm" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Next Step" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("goes back one step and focuses its heading", async () => {
+    const user = await openStep(3);
+
+    await user.click(screen.getByRole("button", { name: "Go Back" }));
+
+    expect(await heading("Select your plan")).toHaveFocus();
+  });
+
+  it("follows the browser's own Back and Forward buttons", async () => {
+    await openStep(3);
+
+    window.history.back();
+    expect(await heading("Select your plan")).toHaveFocus();
+
+    window.history.forward();
+    expect(await heading("Pick add-ons")).toHaveFocus();
+  });
+
+  it("starts over when the history entry belongs to an earlier page load", async () => {
+    window.history.replaceState(
+      { step: 2, pageLoad: performance.timeOrigin - 1 },
+      "",
+    );
+
+    await openStep(1);
+
+    expect(await heading("Personal info")).toBeInTheDocument();
+  });
+
+  it("stops listening for history changes once it unmounts", () => {
+    const added = vi.spyOn(window, "addEventListener");
+    const removed = vi.spyOn(window, "removeEventListener");
+    const popstateHandlers = (spy: typeof added | typeof removed) =>
+      spy.mock.calls
+        .filter(([type]) => type === "popstate")
+        .map(([, handler]) => handler);
+
+    const { unmount } = render(<SignUpForm />);
+    act(() => pushStep(1));
+    unmount();
+
+    expect(popstateHandlers(added)).toHaveLength(1);
+    expect(popstateHandlers(removed)).toEqual(popstateHandlers(added));
+  });
+});

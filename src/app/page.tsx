@@ -1,7 +1,9 @@
+import { SignUpForm } from "@/views/home";
+
 export default function Home() {
   return (
-    <main className="grow">
-      <h1 className="sr-only">Choose your plan</h1>
+    <main className="flex grow flex-col sm:pb-6 lg:items-center lg:justify-center lg:pt-6">
+      <SignUpForm />
     </main>
   );
 }
