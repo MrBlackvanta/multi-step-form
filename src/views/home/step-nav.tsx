@@ -1,11 +1,9 @@
+import { ignoreRepeatClick } from "@/lib";
+
 type StepNavProps = {
   isFirstStep: boolean;
   isLastStep: boolean;
 };
-
-function isRepeatClick(event: React.MouseEvent) {
-  return event.detail > 1;
-}
 
 export default function StepNav({ isFirstStep, isLastStep }: StepNavProps) {
   return (
@@ -13,9 +11,8 @@ export default function StepNav({ isFirstStep, isLastStep }: StepNavProps) {
       {!isFirstStep && (
         <button
           type="button"
-          onClick={(event) => {
-            if (!isRepeatClick(event)) window.history.back();
-          }}
+          onClickCapture={ignoreRepeatClick}
+          onClick={() => window.history.back()}
           className="py-2.5 text-cool-gray hover:text-marine-blue motion-safe:transition-[color]"
         >
           Go Back
@@ -23,9 +20,7 @@ export default function StepNav({ isFirstStep, isLastStep }: StepNavProps) {
       )}
       <button
         type="submit"
-        onClick={(event) => {
-          if (isRepeatClick(event)) event.preventDefault();
-        }}
+        onClickCapture={ignoreRepeatClick}
         data-confirm={isLastStep || undefined}
         className="ml-auto h-10 min-w-24.25 rounded-control-sm bg-marine-blue px-4 text-white hover:bg-marine-blue-light data-confirm:bg-purplish-blue data-confirm:hover:bg-purplish-blue-light motion-safe:transition-[background-color] sm:h-12 sm:min-w-30.75 sm:rounded-control sm:px-6 forced-colors:border"
       >

@@ -1,22 +1,36 @@
 "use client";
 
-import { steps, type AddOnId, type Billing, type PlanId } from "@/data";
-import { pushStep, useStep, type PersonalDetails } from "@/lib";
+import {
+  addOns,
+  plans,
+  steps,
+  type AddOnId,
+  type Billing,
+  type PlanId,
+} from "@/data";
+import { pushStep, returnToStep, useStep, type PersonalDetails } from "@/lib";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import AddOnSelection from "./add-on-selection";
 import PersonalInfo from "./personal-info";
 import PlanSelection from "./plan-selection";
-import StepForm from "./step-form";
 import StepList from "./step-list";
+import Summary from "./summary";
+import ThankYou from "./thank-you";
 
+const PLAN_STEP = 1;
+const LAST_STEP = steps.length - 1;
 const NO_DETAILS: PersonalDetails = { name: "", email: "", phone: "" };
 
 export default function SignUpForm() {
-  const step = useStep();
+  const historyStep = useStep();
   const [details, setDetails] = useState(NO_DETAILS);
   const [planId, setPlanId] = useState<PlanId | null>(null);
   const [billing, setBilling] = useState<Billing>("monthly");
   const [addOnIds, setAddOnIds] = useState<AddOnId[]>([]);
+  const [isConfirmed, setIsConfirmed] = useState(false);
+  const step = isConfirmed ? steps.length : historyStep;
+  const plan = plans.find(({ id }) => id === planId);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const announcedStep = useRef(step);
 
@@ -28,7 +42,12 @@ export default function SignUpForm() {
   }, [step]);
 
   function openNextStep() {
-    if (step < steps.length - 1) pushStep(step + 1);
+    pushStep(step + 1);
+  }
+
+  function confirm() {
+    flushSync(() => setIsConfirmed(true));
+    returnToStep(0);
   }
 
   function toggleAddOn(id: AddOnId) {
@@ -41,7 +60,7 @@ export default function SignUpForm() {
 
   return (
     <div className="flex grow flex-col lg:min-h-150 lg:w-235 lg:grow-0 lg:flex-row lg:rounded-card lg:v-card lg:p-4">
-      <StepList currentStep={step} />
+      <StepList currentStep={Math.min(step, LAST_STEP)} />
       {step === 0 && (
         <PersonalInfo
           step={step}
@@ -53,7 +72,7 @@ export default function SignUpForm() {
           }}
         />
       )}
-      {step === 1 && (
+      {step === PLAN_STEP && (
         <PlanSelection
           step={step}
           headingRef={headingRef}
@@ -74,9 +93,18 @@ export default function SignUpForm() {
           onContinue={openNextStep}
         />
       )}
-      {step > 2 && (
-        <StepForm step={step} headingRef={headingRef} action={openNextStep} />
+      {step === LAST_STEP && plan && (
+        <Summary
+          step={step}
+          headingRef={headingRef}
+          plan={plan}
+          addOns={addOns.filter(({ id }) => addOnIds.includes(id))}
+          billing={billing}
+          onChangePlan={() => returnToStep(PLAN_STEP)}
+          onConfirm={confirm}
+        />
       )}
+      {isConfirmed && <ThankYou headingRef={headingRef} />}
     </div>
   );
 }

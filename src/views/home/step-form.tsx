@@ -1,4 +1,5 @@
 import { steps } from "@/data";
+import StepHeading from "./step-heading";
 import StepNav from "./step-nav";
 
 type StepFormProps = React.ComponentProps<"form"> & {
@@ -22,14 +23,7 @@ export default function StepForm({
       {...props}
     >
       <div className="max-sm:mx-auto max-sm:-mt-18.25 max-sm:mb-6 max-sm:w-[calc(100%-2rem)] max-sm:max-w-132.5 max-sm:rounded-panel max-sm:v-card max-sm:px-6 max-sm:py-8">
-        <h1
-          ref={headingRef}
-          id="step-title"
-          tabIndex={-1}
-          className="scroll-mt-40 text-heading-sm focus-visible:outline-transparent sm:text-heading"
-        >
-          {title}
-        </h1>
+        <StepHeading ref={headingRef}>{title}</StepHeading>
         <p className="mt-2.25 text-cool-gray sm:mt-2.75 sm:text-body-l/5">
           {intro}
         </p>

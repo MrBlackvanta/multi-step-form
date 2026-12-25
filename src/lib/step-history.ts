@@ -28,6 +28,10 @@ export function pushStep(step: number) {
   listeners.forEach((notify) => notify());
 }
 
+export function returnToStep(step: number) {
+  window.history.go(step - readStep());
+}
+
 export function useStep() {
   return useSyncExternalStore(subscribe, readStep, () => 0);
 }

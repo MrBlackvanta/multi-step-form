@@ -1,4 +1,5 @@
 import { plans, type Billing, type PlanId } from "@/data";
+import { ignoreRepeatClick } from "@/lib";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import BillingSwitch from "./billing-switch";
@@ -43,6 +44,7 @@ export default function PlanSelection({
       <fieldset
         aria-describedby={isMissingPlan ? "plan-error" : undefined}
         data-invalid={isMissingPlan || undefined}
+        onClickCapture={ignoreRepeatClick}
         className="group/plans relative grid gap-3 sm:grid-cols-3 sm:gap-4.5"
       >
         <legend className="sr-only">Plan</legend>
