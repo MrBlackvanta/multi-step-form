@@ -18,7 +18,7 @@ export default function StepList({ currentStep }: StepListProps) {
         >
           <span
             aria-hidden="true"
-            className="grid size-8.25 place-items-center rounded-full border border-white text-body-m font-bold forced-color-adjust-none group-aria-[current=step]/step:border-light-blue group-aria-[current=step]/step:bg-light-blue group-aria-[current=step]/step:text-marine-blue"
+            className="grid size-8.25 place-items-center rounded-full border border-white text-body-m font-bold forced-color-adjust-none group-aria-[current=step]/step:border-light-blue group-aria-[current=step]/step:bg-light-blue group-aria-[current=step]/step:text-marine-blue group-aria-[current=step]/step:[view-transition-name:step-marker]"
           >
             {index + 1}
           </span>

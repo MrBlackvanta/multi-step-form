@@ -22,6 +22,8 @@ function readStep() {
 }
 
 export function pushStep(step: number) {
+  if (step === readStep()) return;
+
   const entry: StepEntry = { step, pageLoad: performance.timeOrigin };
 
   window.history.pushState(entry, "");

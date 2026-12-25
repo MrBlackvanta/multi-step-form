@@ -58,6 +58,44 @@
   --font-sans: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
 }
 
+@property --count {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+@utility v-count {
+  counter-reset: count var(--count);
+
+  &::before {
+    content: counter(count);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: --count 500ms var(--ease-out);
+
+    &[data-starts-at-zero] {
+      transition-delay: 150ms;
+
+      @starting-style {
+        --count: 0 !important;
+      }
+    }
+  }
+}
+
+@utility v-step {
+  :root[data-leaving] & {
+    view-transition-name: step;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-direction] & {
+      animation: v-step-in 300ms var(--ease-out) 100ms backwards;
+    }
+  }
+}
+
 @utility v-card {
   @apply bg-white shadow-card forced-colors:border;
 }
@@ -113,5 +151,45 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-purplish-blue;
+  }
+}
+
+:root {
+  --step-travel: 1.5rem;
+  view-transition-name: none;
+}
+
+:root[data-direction="back"] {
+  --step-travel: -1.5rem;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(step-marker) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(step) {
+  animation: v-step-out 150ms var(--ease-in) both;
+}
+
+::view-transition-old(step-nav) {
+  animation-duration: 150ms;
+}
+
+@keyframes v-step-out {
+  to {
+    translate: calc(var(--step-travel) * -1);
+    opacity: 0;
+  }
+}
+
+@keyframes v-step-in {
+  from {
+    translate: var(--step-travel);
+    opacity: 0;
   }
 }

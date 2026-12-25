@@ -1,5 +1,6 @@
 import type { AddOn, Billing, Plan } from "@/data";
 import { formatPrice, ignoreRepeatClick, totalPrice } from "@/lib";
+import CountingPrice from "./counting-price";
 import StepForm from "./step-form";
 import type { StepProps } from "./step.types";
 
@@ -66,7 +67,7 @@ export default function Summary({
       <p className="mt-6 flex items-baseline justify-between gap-4 px-4 text-body-m text-cool-gray sm:mt-6.25 sm:px-6">
         Total (per {period})
         <strong className="text-body-l/5 font-bold text-purplish-blue sm:text-total">
-          {formatPrice(total, billing)}
+          <CountingPrice amount={total} billing={billing} startsAtZero />
         </strong>
       </p>
     </StepForm>

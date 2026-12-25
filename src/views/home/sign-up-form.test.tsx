@@ -1,7 +1,18 @@
 import { pushStep } from "@/lib";
+import {
+  removeViewTransitions,
+  stubViewTransitions,
+} from "@/test/view-transitions";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vite-plus/test";
 import SignUpForm from "./sign-up-form";
 
 const heading = (name: string) =>
@@ -32,6 +43,7 @@ async function openStep(count: number) {
 }
 
 beforeEach(() => window.history.replaceState(null, ""));
+afterEach(removeViewTransitions);
 
 describe("SignUpForm", () => {
   it("opens on the first step with nothing to go back to", async () => {
@@ -126,6 +138,34 @@ describe("SignUpForm", () => {
     await openStep(1);
 
     expect(await heading("Personal info")).toBeInTheDocument();
+  });
+
+  it("adds one history entry when Next Step fires twice mid-transition", async () => {
+    const user = await openStep(3);
+    const pushed = vi.spyOn(window.history, "pushState");
+    const { runNextUpdate } = stubViewTransitions();
+    const next = screen.getByRole("button", { name: "Next Step" });
+
+    next.focus();
+    await user.keyboard("{Enter}{Enter}");
+    runNextUpdate();
+
+    expect(await heading("Finishing up")).toHaveFocus();
+    expect(pushed).toHaveBeenCalledOnce();
+  });
+
+  it("confirms once when Confirm fires twice mid-transition", async () => {
+    const user = await openStep(4);
+    const travelled = vi.spyOn(window.history, "go");
+    const { start, runNextUpdate } = stubViewTransitions();
+
+    screen.getByRole("button", { name: "Confirm" }).focus();
+    await user.keyboard("{Enter}{Enter}");
+    runNextUpdate();
+
+    expect(await heading("Thank you!")).toHaveFocus();
+    expect(travelled).toHaveBeenCalledOnce();
+    expect(start).toHaveBeenCalledOnce();
   });
 
   it("stops listening for history changes once it unmounts", () => {

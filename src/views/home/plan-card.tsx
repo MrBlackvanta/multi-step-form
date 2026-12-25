@@ -1,5 +1,5 @@
 import type { Billing, Plan } from "@/data";
-import { formatPrice } from "@/lib";
+import CountingPrice from "./counting-price";
 
 type PlanCardProps = {
   plan: Plan;
@@ -29,13 +29,16 @@ export default function PlanCard({
       <span className="pt-px">
         <span className="block text-body-l/4.5 font-medium">{name}</span>
         <span className="mt-1.25 block text-body-m text-cool-gray">
-          {formatPrice(price[billing], billing)}
+          <CountingPrice amount={price[billing]} billing={billing} />
         </span>
-        {billing === "yearly" && (
-          <span className="mt-0.5 block text-body-s sm:mt-0.75">
-            2 months free
+        <span
+          aria-hidden={billing === "monthly"}
+          className="grid grid-rows-[1fr] text-body-s aria-hidden:grid-rows-[0fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-300"
+        >
+          <span className="min-h-0 overflow-clip">
+            <span className="block pt-0.5 sm:pt-0.75">2 months free</span>
           </span>
-        )}
+        </span>
       </span>
     </label>
   );

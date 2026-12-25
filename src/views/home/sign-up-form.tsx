@@ -1,7 +1,13 @@
 "use client";
 
 import { addOns, plans, type AddOnId, type Billing, type PlanId } from "@/data";
-import { pushStep, returnToStep, useStep, type PersonalDetails } from "@/lib";
+import {
+  pushStep,
+  returnToStep,
+  useShownStep,
+  useStep,
+  type PersonalDetails,
+} from "@/lib";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import AddOnSelection from "./add-on-selection";
@@ -21,7 +27,7 @@ export default function SignUpForm() {
   const [billing, setBilling] = useState<Billing>("monthly");
   const [addOnIds, setAddOnIds] = useState<AddOnId[]>([]);
   const [isConfirmed, setIsConfirmed] = useState(false);
-  const step = isConfirmed ? STEP.thankYou : historyStep;
+  const step = useShownStep(isConfirmed ? STEP.thankYou : historyStep);
   const plan = plans.find(({ id }) => id === planId);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const announcedStep = useRef(step);
@@ -38,6 +44,8 @@ export default function SignUpForm() {
   }
 
   function confirm() {
+    if (isConfirmed) return;
+
     flushSync(() => setIsConfirmed(true));
     returnToStep(STEP.info);
   }
