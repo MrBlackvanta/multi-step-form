@@ -17,6 +17,12 @@ async function openStep(count: number) {
   const user = userEvent.setup();
   render(<SignUpForm />);
 
+  if (count > 1) {
+    await user.type(screen.getByLabelText("Name"), "Ada Lovelace");
+    await user.type(screen.getByLabelText("Email Address"), "ada@lorem.com");
+    await user.type(screen.getByLabelText("Phone Number"), "+1 234 567 890");
+  }
+
   for (let step = 1; step < count; step++) {
     await user.click(screen.getByRole("button", { name: "Next Step" }));
   }

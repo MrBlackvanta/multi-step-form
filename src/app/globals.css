@@ -62,6 +62,10 @@
   @apply bg-white shadow-card forced-colors:border;
 }
 
+@utility v-field {
+  @apply block h-10 w-full rounded-control-sm border border-light-gray bg-white px-3.75 text-body-l font-medium inset-ring-purplish-blue placeholder:text-cool-gray hover:border-purplish-blue focus-visible:border-purplish-blue focus-visible:bg-alabaster focus-visible:inset-ring focus-visible:outline-transparent aria-invalid:border-strawberry-red aria-invalid:inset-ring-strawberry-red motion-safe:transition-[background-color,border-color,box-shadow] sm:h-12 sm:rounded-control;
+}
+
 @layer base {
   html {
     @apply scroll-pb-22 overflow-y-scroll sm:scroll-pb-0;
