@@ -1,5 +1,5 @@
 import { pushStep } from "@/lib";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import SignUpForm from "./sign-up-form";
@@ -84,6 +84,27 @@ describe("SignUpForm", () => {
 
     expect(await heading("Select your plan")).toHaveFocus();
   });
+
+  it.each([
+    ["Next Step", "Finishing up"],
+    ["Go Back", "Select your plan"],
+  ])(
+    "ignores the second half of a double-click on %s",
+    async (name, destination) => {
+      await openStep(3);
+      await heading("Pick add-ons");
+      const button = screen.getByRole("button", { name });
+
+      fireEvent.click(button, { detail: 2 });
+      await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+
+      expect(await heading("Pick add-ons")).toBeInTheDocument();
+
+      fireEvent.click(button, { detail: 1 });
+
+      expect(await heading(destination)).toBeInTheDocument();
+    },
+  );
 
   it("follows the browser's own Back and Forward buttons", async () => {
     await openStep(3);

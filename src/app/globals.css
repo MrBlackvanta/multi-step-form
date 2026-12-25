@@ -66,6 +66,14 @@
   @apply block h-10 w-full rounded-control-sm border border-light-gray bg-white px-3.75 text-body-l font-medium inset-ring-purplish-blue placeholder:text-cool-gray hover:border-purplish-blue focus-visible:border-purplish-blue focus-visible:bg-alabaster focus-visible:inset-ring focus-visible:outline-transparent aria-invalid:border-strawberry-red aria-invalid:inset-ring-strawberry-red motion-safe:transition-[background-color,border-color,box-shadow] sm:h-12 sm:rounded-control;
 }
 
+@utility v-option {
+  @apply relative flex cursor-pointer rounded-control border border-light-gray hover:border-purplish-blue has-checked:border-purplish-blue has-checked:bg-alabaster motion-safe:transition-[background-color,border-color] forced-colors:has-checked:outline-3;
+}
+
+@utility v-option-input {
+  @apply absolute inset-0 cursor-pointer appearance-none rounded-control;
+}
+
 @utility v-billing-option {
   @apply relative cursor-pointer py-4 text-cool-gray first-of-type:justify-self-end last-of-type:justify-self-start hover:text-marine-blue has-checked:text-marine-blue motion-safe:transition-[color];
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { steps, type Billing, type PlanId } from "@/data";
+import { steps, type AddOnId, type Billing, type PlanId } from "@/data";
 import { pushStep, useStep, type PersonalDetails } from "@/lib";
 import { useEffect, useRef, useState } from "react";
+import AddOnSelection from "./add-on-selection";
 import PersonalInfo from "./personal-info";
 import PlanSelection from "./plan-selection";
 import StepForm from "./step-form";
@@ -15,6 +16,7 @@ export default function SignUpForm() {
   const [details, setDetails] = useState(NO_DETAILS);
   const [planId, setPlanId] = useState<PlanId | null>(null);
   const [billing, setBilling] = useState<Billing>("monthly");
+  const [addOnIds, setAddOnIds] = useState<AddOnId[]>([]);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const announcedStep = useRef(step);
 
@@ -27,6 +29,14 @@ export default function SignUpForm() {
 
   function openNextStep() {
     if (step < steps.length - 1) pushStep(step + 1);
+  }
+
+  function toggleAddOn(id: AddOnId) {
+    setAddOnIds((selected) =>
+      selected.includes(id)
+        ? selected.filter((other) => other !== id)
+        : [...selected, id],
+    );
   }
 
   return (
@@ -54,7 +64,17 @@ export default function SignUpForm() {
           onContinue={openNextStep}
         />
       )}
-      {step > 1 && (
+      {step === 2 && (
+        <AddOnSelection
+          step={step}
+          headingRef={headingRef}
+          addOnIds={addOnIds}
+          billing={billing}
+          onToggle={toggleAddOn}
+          onContinue={openNextStep}
+        />
+      )}
+      {step > 2 && (
         <StepForm step={step} headingRef={headingRef} action={openNextStep} />
       )}
     </div>
