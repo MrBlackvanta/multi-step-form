@@ -5,10 +5,9 @@ import { flushSync } from "react-dom";
 import BillingSwitch from "./billing-switch";
 import PlanCard from "./plan-card";
 import StepForm from "./step-form";
+import type { StepProps } from "./step.types";
 
-type PlanSelectionProps = {
-  step: number;
-  headingRef: React.Ref<HTMLHeadingElement>;
+type PlanSelectionProps = StepProps & {
   planId: PlanId | null;
   billing: Billing;
   onPlanChange: (planId: PlanId) => void;

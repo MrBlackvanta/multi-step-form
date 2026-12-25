@@ -6,11 +6,10 @@ import {
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import StepForm from "./step-form";
+import type { StepProps } from "./step.types";
 import TextField from "./text-field";
 
-type PersonalInfoProps = {
-  step: number;
-  headingRef: React.Ref<HTMLHeadingElement>;
+type PersonalInfoProps = StepProps & {
   details: PersonalDetails;
   onSave: (details: PersonalDetails) => void;
 };

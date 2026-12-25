@@ -1,11 +1,9 @@
 import { steps } from "@/data";
 import StepHeading from "./step-heading";
 import StepNav from "./step-nav";
+import type { StepProps } from "./step.types";
 
-type StepFormProps = React.ComponentProps<"form"> & {
-  step: number;
-  headingRef: React.Ref<HTMLHeadingElement>;
-};
+type StepFormProps = React.ComponentProps<"form"> & StepProps;
 
 export default function StepForm({
   step,

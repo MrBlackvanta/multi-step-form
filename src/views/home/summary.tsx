@@ -1,15 +1,14 @@
 import type { AddOn, Billing, Plan } from "@/data";
 import { formatPrice, ignoreRepeatClick, totalPrice } from "@/lib";
 import StepForm from "./step-form";
+import type { StepProps } from "./step.types";
 
 const BILLING_TEXT: Record<Billing, { label: string; period: string }> = {
   monthly: { label: "Monthly", period: "month" },
   yearly: { label: "Yearly", period: "year" },
 };
 
-type SummaryProps = {
-  step: number;
-  headingRef: React.Ref<HTMLHeadingElement>;
+type SummaryProps = StepProps & {
   plan: Plan;
   addOns: AddOn[];
   billing: Billing;

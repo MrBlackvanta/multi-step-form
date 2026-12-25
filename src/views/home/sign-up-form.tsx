@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  addOns,
-  plans,
-  steps,
-  type AddOnId,
-  type Billing,
-  type PlanId,
-} from "@/data";
+import { addOns, plans, type AddOnId, type Billing, type PlanId } from "@/data";
 import { pushStep, returnToStep, useStep, type PersonalDetails } from "@/lib";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -18,8 +11,7 @@ import StepList from "./step-list";
 import Summary from "./summary";
 import ThankYou from "./thank-you";
 
-const PLAN_STEP = 1;
-const LAST_STEP = steps.length - 1;
+const STEP = { info: 0, plan: 1, addOns: 2, summary: 3, thankYou: 4 };
 const NO_DETAILS: PersonalDetails = { name: "", email: "", phone: "" };
 
 export default function SignUpForm() {
@@ -29,7 +21,7 @@ export default function SignUpForm() {
   const [billing, setBilling] = useState<Billing>("monthly");
   const [addOnIds, setAddOnIds] = useState<AddOnId[]>([]);
   const [isConfirmed, setIsConfirmed] = useState(false);
-  const step = isConfirmed ? steps.length : historyStep;
+  const step = isConfirmed ? STEP.thankYou : historyStep;
   const plan = plans.find(({ id }) => id === planId);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const announcedStep = useRef(step);
@@ -47,7 +39,7 @@ export default function SignUpForm() {
 
   function confirm() {
     flushSync(() => setIsConfirmed(true));
-    returnToStep(0);
+    returnToStep(STEP.info);
   }
 
   function toggleAddOn(id: AddOnId) {
@@ -60,8 +52,8 @@ export default function SignUpForm() {
 
   return (
     <>
-      <StepList currentStep={Math.min(step, LAST_STEP)} />
-      {step === 0 && (
+      <StepList currentStep={Math.min(step, STEP.summary)} />
+      {step === STEP.info && (
         <PersonalInfo
           step={step}
           headingRef={headingRef}
@@ -72,7 +64,7 @@ export default function SignUpForm() {
           }}
         />
       )}
-      {step === PLAN_STEP && (
+      {step === STEP.plan && (
         <PlanSelection
           step={step}
           headingRef={headingRef}
@@ -83,7 +75,7 @@ export default function SignUpForm() {
           onContinue={openNextStep}
         />
       )}
-      {step === 2 && (
+      {step === STEP.addOns && (
         <AddOnSelection
           step={step}
           headingRef={headingRef}
@@ -93,18 +85,18 @@ export default function SignUpForm() {
           onContinue={openNextStep}
         />
       )}
-      {step === LAST_STEP && plan && (
+      {step === STEP.summary && plan && (
         <Summary
           step={step}
           headingRef={headingRef}
           plan={plan}
           addOns={addOns.filter(({ id }) => addOnIds.includes(id))}
           billing={billing}
-          onChangePlan={() => returnToStep(PLAN_STEP)}
+          onChangePlan={() => returnToStep(STEP.plan)}
           onConfirm={confirm}
         />
       )}
-      {isConfirmed && <ThankYou headingRef={headingRef} />}
+      {step === STEP.thankYou && <ThankYou headingRef={headingRef} />}
     </>
   );
 }

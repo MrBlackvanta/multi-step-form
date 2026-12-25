@@ -1,10 +1,9 @@
 import { addOns, type AddOnId, type Billing } from "@/data";
 import AddOnRow from "./add-on-row";
 import StepForm from "./step-form";
+import type { StepProps } from "./step.types";
 
-type AddOnSelectionProps = {
-  step: number;
-  headingRef: React.Ref<HTMLHeadingElement>;
+type AddOnSelectionProps = StepProps & {
   addOnIds: AddOnId[];
   billing: Billing;
   onToggle: (addOnId: AddOnId) => void;

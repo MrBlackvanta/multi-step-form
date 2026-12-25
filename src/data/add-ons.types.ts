@@ -1,13 +1,11 @@
-import type { Price } from "./plans.types";
+import type { PricedItem } from "./pricing.types";
 
 export type AddOnId =
   | "online-service"
   | "larger-storage"
   | "customizable-profile";
 
-export type AddOn = {
+export type AddOn = PricedItem & {
   id: AddOnId;
-  name: string;
   description: string;
-  price: Price;
 };
