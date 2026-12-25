@@ -59,7 +59,7 @@ export default function SignUpForm() {
   }
 
   return (
-    <div className="flex grow flex-col lg:min-h-150 lg:w-235 lg:grow-0 lg:flex-row lg:rounded-card lg:v-card lg:p-4">
+    <>
       <StepList currentStep={Math.min(step, LAST_STEP)} />
       {step === 0 && (
         <PersonalInfo
@@ -105,6 +105,6 @@ export default function SignUpForm() {
         />
       )}
       {isConfirmed && <ThankYou headingRef={headingRef} />}
-    </div>
+    </>
   );
 }

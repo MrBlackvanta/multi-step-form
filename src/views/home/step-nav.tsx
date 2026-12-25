@@ -22,7 +22,7 @@ export default function StepNav({ isFirstStep, isLastStep }: StepNavProps) {
         type="submit"
         onClickCapture={ignoreRepeatClick}
         data-confirm={isLastStep || undefined}
-        className="ml-auto h-10 min-w-24.25 rounded-control-sm bg-marine-blue px-4 text-white hover:bg-marine-blue-light data-confirm:bg-purplish-blue data-confirm:hover:bg-purplish-blue-light motion-safe:transition-[background-color] sm:h-12 sm:min-w-30.75 sm:rounded-control sm:px-6 forced-colors:border"
+        className="ml-auto v-button data-confirm:bg-purplish-blue data-confirm:hover:bg-purplish-blue-light"
       >
         {isLastStep ? "Confirm" : "Next Step"}
       </button>

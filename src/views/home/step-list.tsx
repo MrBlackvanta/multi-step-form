@@ -8,7 +8,7 @@ export default function StepList({ currentStep }: StepListProps) {
   return (
     <ol
       aria-label="Progress"
-      className="flex h-43 justify-center gap-4 bg-[url(/bg-sidebar-mobile.svg)] bg-cover bg-top pt-8 text-white uppercase lg:h-auto lg:w-68.5 lg:shrink-0 lg:flex-col lg:justify-start lg:gap-8 lg:rounded-panel lg:bg-[url(/bg-sidebar-desktop.svg)] lg:bg-bottom lg:pt-10 lg:pl-8"
+      className="flex v-sidebar justify-center gap-4 pt-8 text-white uppercase lg:flex-col lg:justify-start lg:gap-8 lg:pt-10 lg:pl-8"
     >
       {steps.map(({ name }, index) => (
         <li

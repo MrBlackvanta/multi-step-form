@@ -62,6 +62,14 @@
   @apply bg-white shadow-card forced-colors:border;
 }
 
+@utility v-sidebar {
+  @apply h-43 bg-[url(/bg-sidebar-mobile.svg)] bg-cover bg-top lg:h-auto lg:w-68.5 lg:shrink-0 lg:rounded-panel lg:bg-[url(/bg-sidebar-desktop.svg)] lg:bg-bottom;
+}
+
+@utility v-button {
+  @apply h-10 min-w-24.25 rounded-control-sm bg-marine-blue px-4 text-body-m/4 font-medium text-white hover:bg-marine-blue-light motion-safe:transition-[background-color] sm:h-12 sm:min-w-30.75 sm:rounded-control sm:px-6 sm:text-body-l/4.5 forced-colors:border;
+}
+
 @utility v-field {
   @apply block h-10 w-full rounded-control-sm border border-light-gray bg-white px-3.75 text-body-l font-medium inset-ring-purplish-blue placeholder:text-cool-gray hover:border-purplish-blue focus-visible:border-purplish-blue focus-visible:bg-alabaster focus-visible:inset-ring focus-visible:outline-transparent aria-invalid:border-strawberry-red aria-invalid:inset-ring-strawberry-red motion-safe:transition-[background-color,border-color,box-shadow] sm:h-12 sm:rounded-control;
 }

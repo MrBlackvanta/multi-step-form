@@ -116,11 +116,12 @@ describe("SignUpForm", () => {
     expect(await heading("Pick add-ons")).toHaveFocus();
   });
 
-  it("starts over when the history entry belongs to an earlier page load", async () => {
-    window.history.replaceState(
-      { step: 2, pageLoad: performance.timeOrigin - 1 },
-      "",
-    );
+  it.each([
+    ["an earlier page load", { step: 2, pageLoad: performance.timeOrigin - 1 }],
+    ["something else entirely", "not a step"],
+    ["an entry with no page load", { step: 2 }],
+  ])("starts over when the history entry holds %s", async (_, state) => {
+    window.history.replaceState(state, "");
 
     await openStep(1);
 
